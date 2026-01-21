@@ -1,0 +1,8 @@
+{
+  "name": "functiongraph-handler",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "esdk-obs-nodejs": "^3.0.0"
+  }
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Air - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Overlay for glassmorphism effect -->
+    <div class="background-overlay"></div>
+
+    <!-- Main Header Section -->
+    <header class="header">
+        <div class="container">
+            <!-- Logo Section -->
+            <div class="logo">
+                <div class="logo-icon">☁️</div>
+                <span>Cloud Air</span>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#alerts">Alerts</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main>
+        <div class="container">
+            <!-- Dashboard Hero Section -->
+            <section class="hero">
+                <!-- Page Title and Description -->
+                <div class="welcome-text">
+                    <span class="welcome-label">Real-time Monitoring</span>
+                    <h1 class="user-name">Temprature , Humedity , Fire & pollution levels</h1>
+                </div>
+
+                <!-- Main AQI Display Card -->
+                <div class="weather-main-card">
+                    <div class="weather-label">Current Air Quality Index</div>
+                    
+                    <!-- Location and AQI Display -->
+                    <div class="temp-display">
+                        <!-- Location Information -->
+                        <div>
+                            <div class="location-info">
+                                <span class="location-icon">📍</span>
+                                <span id="locationDisplay">Alexandria, Egypt</span>
+                            </div>
+                            <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); margin-top: 0.5rem;">
+                                Last Update: <span id="lastUpdate">--:--:--</span>
+                            </div>
+                        </div>
+                        
+                        <!-- AQI Value Display -->
+                        <div style="text-align: center;">
+                            <div class="main-temp" id="aqiValue">--</div>
+                            <div style="font-size: 1.5rem; font-weight: 600;" id="aqiStatus">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor Cards Grid -->
+                <div class="gas-grid">
+                    <!-- Temperature Card -->
+                    <div class="gas-card">
+                        <div class="gas-header">
+                            <span class="gas-name">Temperature</span>
+                            <span class="gas-icon">🌡️</span>
+                        </div>
+                        <div class="gas-value">
+                            <span id="tempValue">--</span>
+                            <span style="font-size: 1rem; font-weight: 400;">°C</span>
+                        </div>
+                        <div class="gas-percentage">
+                            <span>📈</span>
+                            <span>Within normal range</span>
+                        </div>
+                    </div>
+
+                    <!-- Humidity Card -->
+                    <div class="gas-card">
+                        <div class="gas-header">
+                            <span class="gas-name">Humidity</span>
+                            <span class="gas-icon">💧</span>
+                        </div>
+                        <div class="gas-value">
+                            <span id="humidityValue">--</span>
+                            <span style="font-size: 1rem; font-weight: 400;">%</span>
+                        </div>
+                        <div class="gas-percentage">
+                            <span>📈</span>
+                            <span>Comfortable level</span>
+                        </div>
+                    </div>
+
+                    <!-- Fire Level Card -->
+                    <div class="gas-card">
+                        <div class="gas-header">
+                            <span class="gas-name">Fire Level</span>
+                            <span class="gas-icon">🔥</span>
+                        </div>
+                        <div class="gas-value">
+                            <span id="fireValue">--</span>
+                            <span style="font-size: 1rem; font-weight: 400;">level</span>
+                        </div>
+                        <div class="gas-percentage">
+                            <span>📈</span>
+                            <span>No fire detected</span>
+                        </div>
+                    </div>
+
+                    <!-- Alcohol Level Card -->
+                    <div class="gas-card">
+                        <div class="gas-header">
+                            <span class="gas-name">Alcohol Level</span>
+                            <span class="gas-icon">📈</span>
+                        </div>
+                        <div class="gas-value">
+                            <span id="alcoholValue">--</span>
+                            <span style="font-size: 1rem; font-weight: 400;">ppm</span>
+                        </div>
+                        <div class="gas-percentage">
+                            <span>📈</span>
+                            <span>Normal concentration</span>
+                        </div>
+                    </div>
+
+                    <!-- Pollution Level Card -->
+                    <div class="gas-card">
+                        <div class="gas-header">
+                            <span class="gas-name">Pollution Level</span>
+                            <span class="gas-icon">🏭</span>
+                        </div>
+                        <div class="gas-value">
+                            <span id="pollutionValue">--</span>
+                            <span style="font-size: 1rem; font-weight: 400;">ppm</span>
+                        </div>
+                        <div class="gas-percentage">
+                            <span>📈</span>
+                            <span>Low pollution</span>
+                        </div>
+                    </div>
+
+                    <!-- Filter Status Card -->
+                    <div class="gas-card">
+                        <div class="gas-header">
+                            <span class="gas-name">Filter Status</span>
+                            <span class="gas-icon">🔄</span>
+                        </div>
+                        <div class="gas-value">
+                            <span id="filterValue">--</span>
+                            <span style="font-size: 1rem; font-weight: 400;">%</span>
+                        </div>
+                        <div class="gas-percentage">
+                            <span>📈</span>
+                            <span>Filter operating well</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <!-- Main Sensor Timeline Chart -->
+                <div class="chart-card">
+                    <h3 class="chart-title">Environmental Conditions Timeline</h3>
+                    <div class="chart-container">
+                        <canvas id="environmentalChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Two Column Charts Grid -->
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+                    <!-- AQI Trend Chart -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">AQI Trend</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="aqiTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Predicted AQI Chart -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">Outer Air Quality Index</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="OuterAqiChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Column Charts Grid -->
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+                    <!-- Alcohol & Fire Levels Chart -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">Alcohol & Fire Levels</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="alcoholFireChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Filter Status Chart -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">Filter Performance</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="filterChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Alerts Section -->
+                <div id="alerts" class="chart-card">
+                    <h3 class="chart-title" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span>⚠️</span>
+                        System Alerts
+                    </h3>
+                    <!-- Alerts will be dynamically inserted here by JavaScript -->
+                    <div id="alertsContainer" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <!-- Alert items will be added here dynamically -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Chart.js library for creating charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Dashboard JavaScript functionality -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

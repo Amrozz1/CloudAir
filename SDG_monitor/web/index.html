@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header><h1>Air Quality Dashboard</h1></header>
+
+  <section id="summary">
+    <div>Device: <span id="deviceId">-</span></div>
+    <div>Condition: <span id="condition">-</span></div>
+    <div>Efficiency: <span id="efficiency">-</span></div>
+  </section>
+
+  <section id="charts">
+    <canvas id="chartMq2" height="120"></canvas>
+    <canvas id="chartMq3" height="120"></canvas>
+    <canvas id="chartMq135" height="120"></canvas>
+    <canvas id="chartTemp" height="120"></canvas>
+  </section>
+
+  <section id="alerts">
+    <h3>Alerts</h3>
+    <div id="alertsBox"></div>
+  </section>
+
+  <section id="tableSection">
+    <h3>Recent Readings</h3>
+    <table id="readingsTable">
+      <thead>
+        <tr>
+          <th>ts</th>
+          <th>mq2_ppm</th>
+          <th>mq3_ppm</th>
+          <th>mq135_in</th>
+          <th>mq135_out</th>
+          <th>temp</th>
+          <th>hum</th>
+          <th>condition</th>
+          <th>efficiency%</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

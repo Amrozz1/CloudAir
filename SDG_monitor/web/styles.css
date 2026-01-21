@@ -1,0 +1,613 @@
+/* /* /* ==========================================
+   CLOUD AIR - MAIN STYLESHEET
+   Air Quality Monitoring System
+   ========================================== */
+
+/* ==========================================
+   RESET AND BASE STYLES
+   ========================================== */
+*/* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: #ffffff;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   BACKGROUND SETUP
+   ========================================== */
+/* Main background gradient and image */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a2a3a 0%, #2d4356 50%, #1a2a3a 100%);
+    background-image: url('https://i.pinimg.com/736x/68/de/d4/68ded4918149124322cdcf206298ec40.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: -2;
+}
+
+/* Overlay for glassmorphism effect - creates blur and darkness */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(3px);
+    z-index: -1;
+}
+
+/* ==========================================
+   CONTAINER AND LAYOUT
+   ========================================== */
+/* Main content container - centers content and adds padding */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ==========================================
+   HEADER STYLES
+   ========================================== */
+/* Sticky header with glassmorphism effect */
+.header {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem 0;
+    z-index: 1000;
+}
+
+/* Header container - flex layout for logo and nav */
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo section styling */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Logo icon - glass effect container */
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================
+   NAVIGATION MENU
+   ========================================== */
+/* Navigation container */
+.nav {
+    display: flex;
+    gap: 2rem;
+}
+
+/* Navigation links */
+.nav a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+/* Navigation link hover effect */
+.nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* ==========================================
+   HOME PAGE STYLES
+   ========================================== */
+/* Hero section for home page */
+.hero-home {
+    padding: 3rem 0;
+}
+
+/* Welcome section text */
+.welcome-section {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* Hero page title */
+.hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff, #a0d8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Hero description text */
+.hero-description {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Main feature card on home page */
+.feature-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px);
+    border-radius: 30px;
+    padding: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* Feature icon styling */
+.feature-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* Feature card title */
+.feature-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* Feature card description */
+.feature-description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   LOCATION INPUT SECTION
+   ========================================== */
+/* Location input container */
+.location-input-section {
+    margin: 2rem 0;
+    text-align: left;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Input label */
+.input-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Location input field */
+.location-input {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    transition: all 0.3s;
+}
+
+/* Input field focus state */
+.location-input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Input placeholder text */
+.location-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Input hint text below field */
+.input-hint {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+/* Button group container */
+.button-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Primary button style */
+.btn-primary {
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Primary button hover effect */
+.btn-primary:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Secondary button style */
+.btn-secondary {
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* Secondary button hover effect */
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   FEATURES GRID (HOME PAGE)
+   ========================================== */
+/* Features grid layout */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+/* Individual feature item */
+.feature-item {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    transition: all 0.3s;
+}
+
+/* Feature item hover effect */
+.feature-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Feature item icon */
+.feature-item-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Feature item title */
+.feature-item h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Feature item description */
+.feature-item p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   DASHBOARD PAGE STYLES
+   ========================================== */
+/* Hero section for dashboard */
+.hero {
+    padding: 3rem 0;
+}
+
+/* Welcome text section */
+.welcome-text {
+    margin-bottom: 2rem;
+}
+
+/* Welcome label (small text above title) */
+.welcome-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+/* User name / page title */
+.user-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* ==========================================
+   MAIN WEATHER/AQI CARD
+   ========================================== */
+/* Main card for AQI display */
+.weather-main-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px);
+    border-radius: 30px;
+    padding: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    margin-bottom: 2rem;
+}
+
+/* Weather/AQI label text */
+.weather-label {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================
+   TEMPERATURE/AQI DISPLAY
+   ========================================== */
+/* Container for location and AQI value */
+.temp-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Location information display */
+.location-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Location icon */
+.location-icon {
+    font-size: 1.2rem;
+}
+
+/* Main temperature/AQI value display */
+.main-temp {
+    font-size: 5rem;
+    font-weight: 700;
+}
+
+/* ==========================================
+   GAS SENSOR CARDS GRID
+   ========================================== */
+/* Grid layout for gas sensor cards */
+.gas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Individual gas sensor card */
+.gas-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s;
+}
+
+/* Gas card hover effect */
+.gas-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Gas card header (name and icon) */
+.gas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* Gas name text */
+.gas-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* Gas icon */
+.gas-icon {
+    font-size: 2rem;
+}
+
+/* Gas value display (large number) */
+.gas-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 1rem 0;
+}
+
+/* Gas percentage/status text */
+.gas-percentage {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================
+   CHARTS SECTION
+   ========================================== */
+/* Chart card container */
+.chart-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px);
+    border-radius: 30px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    margin-bottom: 2rem;
+}
+
+/* Chart title */
+.chart-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+/* Chart container for canvas */
+.chart-container {
+    height: 400px;
+    position: relative;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+/* Tablet and smaller screens */
+@media (max-width: 768px) {
+    /* Reduce navigation gap */
+    .nav {
+        gap: 1rem;
+    }
+
+    /* Smaller hero title */
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    /* Smaller main temperature/AQI display */
+    .main-temp {
+        font-size: 3.5rem;
+    }
+
+    /* Stack temp display vertically */
+    .temp-display {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    /* Reduce card padding */
+    .weather-main-card,
+    .feature-card {
+        padding: 2rem;
+    }
+
+    /* Single column gas grid on mobile */
+    .gas-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Stack buttons vertically */
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    /* Reduce container padding */
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Smaller hero title */
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    /* Stack navigation vertically */
+    .nav {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* Smaller feature icon */
+    .feature-icon {
+        font-size: 3rem;
+    }
+
+    /* Smaller feature title */
+    .feature-title {
+        font-size: 2rem;
+    }
+}   */
+
+body { font-family: Arial, sans-serif; margin: 12px; }
+header { margin-bottom: 12px; }
+#summary { display:flex; gap:24px; margin-bottom:12px; }
+#charts canvas { display:block; margin-bottom:16px; width:100%; max-width:900px; }
+table { border-collapse: collapse; width: 100%; max-width: 1000px; }
+table, th, td { border: 1px solid #ccc; }
+th, td { padding: 6px 8px; text-align: center; }
+#alertsBox { color: red; font-weight: bold; }
